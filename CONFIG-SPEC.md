@@ -1611,14 +1611,24 @@ Proposed settings, in a new `windows.border` object:
 
 Decided 2026-11-29:
 
-- **Colors are hex,** written `"#RRGGBB"`, with six hex digits, upper
-  or lower case. A `focused` color that's left out follows the
-  platform's accent color, and changes when it does.
+- **Colors are hex,** written `"#RRGGBB"`, or `"#RRGGBBAA"` with two
+  more digits for opacity, `00` clear to `FF` solid. Upper or lower
+  case. A `focused` color that's left out follows the platform's accent
+  color, and changes when it does.
 - **Borders are off by default.** `width` is `0` unless you set it.
+- **An app can turn borders off** for its windows with a `border` rule
+  in `windows.apps`, `true` by default. With `false`, the app's windows
+  never get a ring, focused or pinned. Dimming still goes behind the
+  focused window, so it still stands out. The rule works as the others
+  do: a value that isn't `true` or `false` is `wrong-type`.
 
-Not decided: whether an app can turn borders off for its windows in
-`windows.apps`, and whether a color may have a seventh and eighth digit
-for opacity.
+```json
+"windows": {
+  "apps": {
+    "com.apple.FinalCut": { "focus": true, "swap": true, "arrange": true, "border": false }
+  }
+}
+```
 
 #### Dimming
 
