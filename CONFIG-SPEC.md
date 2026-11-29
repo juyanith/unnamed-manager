@@ -1534,8 +1534,9 @@ turns a pin on or off for the focused window. A pin has two parts:
   move it with an action. Dragging it with the mouse still works, and it
   stays pinned in its new place.
 
-Proposed: one option, `pin`, with `"space"`, `"position"` or `"both"`
-(the default). Running the action on a pinned window unpins it.
+One option, `pin`, with `"space"`, `"position"` or `"both"`. Decided
+2026-11-29: `"both"` is the default. Running the action on a pinned
+window unpins it.
 
 **Pins aren't in the config.** A window has no identity that lasts
 after it closes, so a pin lasts until the window closes, its app quits,
