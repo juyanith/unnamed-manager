@@ -1416,6 +1416,8 @@ when it's decided.
   (spec v22).
 - **Modifiers on step keys,** so `T` and `Shift+T` can be two entries in
   one menu. See below.
+- **Pin Window, borders and dimming,** so a window can stay on its Space
+  or in its place, and you can see which window has focus. See below.
 
 ### Modifiers on step keys
 
@@ -1504,6 +1506,129 @@ an app on spec v23 or older.
 1. Does the Mac app's event tap see every modified step key? Option with
    a letter types a character on the Mac, but the tap consumes the key
    before any app sees it, so it should. Needs a test on the Mac.
+
+### Pin Window, borders and dimming
+
+A proposal, started 2026-11-29. Nothing here is decided yet. It has
+three parts that work together: pinning a window, a border around the
+focused window and the pinned ones, and a faint dimming of everything
+behind the focused window.
+
+#### Pin Window
+
+**The action,** Pin Window (`window.pin`, built-in name `window-pin`),
+turns a pin on or off for the focused window. A pin has two parts:
+
+- **Pinned to its Space** (Windows: its desktop). [Send to
+  Space](#spacesend) and [Follow to Space](#spacefollow) refuse the
+  window: nothing moves, and the action fails with a message that says
+  the window is pinned. The pin only stops this app's actions. You can
+  still drag the window to another Space in Mission Control, or to
+  another desktop in Task View; the app doesn't fight the platform.
+- **Pinned in place.** [Tidy Windows](#windowtidy), [Arrange
+  Windows](#windowarrange) and [Fill](#windowfill) never move or resize
+  the window, and [Undo Layout](#windowundo) has nothing to undo for it.
+  An action aimed at the window itself, such as Place Window, fails the
+  same way, so a pin means the same thing everywhere. Unpin it first to
+  move it with an action. Dragging it with the mouse still works, and it
+  stays pinned in its new place.
+
+Proposed: one option, `pin`, with `"space"`, `"position"` or `"both"`
+(the default). Running the action on a pinned window unpins it.
+
+**Pins aren't in the config.** A window has no identity that lasts
+after it closes, so a pin lasts until the window closes, its app quits,
+or this app quits. If an app should always be pinned, that could later
+be a rule in `windows.apps`, next to `minWidth`.
+
+**How other windows treat a pinned one.** Not decided. Three options:
+
+1. **Float.** The other windows ignore it, as Tidy Windows does with a
+   floating window, and may end up behind it. Simplest, but Tidy can
+   bury windows behind the pinned one.
+2. **Full obstacle.** The layout leaves out the pinned window's
+   rectangle. A window in the middle of the display leaves a ring of
+   space around it, and the layout becomes a puzzle. Too complex, the
+   way Columns became.
+3. **Edge strip (recommended).** A pinned window that reaches an edge of
+   the usable area, and covers that whole side to within one step,
+   takes the strip from its far edge to that edge, rounded out to a
+   step. Tidy Windows and Arrange Windows lay out the rest of the
+   usable area, which is still a rectangle, as they already do around
+   the menu bar, the Dock and the taskbar. Any other pinned window
+   floats, as in option 1. This covers the likely uses, such as a chat
+   or terminal window down one side of a wide display.
+
+#### Borders
+
+A ring around the focused window, in the accent color by default, and
+a ring in another color around each pinned window. Each ring is a
+window of the app's own, with nothing inside the ring, that clicks pass
+through, kept **directly below** the window it belongs to, and a little
+bigger:
+
+- A corner radius that doesn't quite match the window's only makes the
+  ring's corners look thicker; it never leaves a gap.
+- Anything in front of the window covers its ring too, so the ring of a
+  pinned window behind others shows only where the window shows.
+- Both platforms can place a window directly below another app's
+  window with public APIs: `order(_:relativeTo:)` on the Mac and
+  `SetWindowPos` on Windows.
+- The window's own shadow and edge line draw over the ring. With a
+  radius close to the window's, that only darkens the ring evenly.
+- A ring hides while its window moves or resizes, and shows again once
+  it stops.
+- Windows 11 can color a window's own border, but only 1 pixel wide,
+  and some apps draw their own frames, so the Windows app draws rings
+  too. Windows 10 isn't supported.
+
+Proposed settings, in a new `windows.border` object:
+
+| Field | Type | Default | Meaning |
+| --- | --- | --- | --- |
+| `width` | number ≥ 0 | `4` | Points the ring reaches past the window's edges. `0` turns borders off. |
+| `radius` | number ≥ 0 | `16` | The corner radius the ring assumes windows have. No public API on the Mac reads a window's real radius. |
+| `focused` | color | the accent color | The focused window's ring. |
+| `pinned` | color | orange | A pinned window's ring, also when it has focus. |
+
+Not decided: how a color is written (such as `"#FF9500"`, or names like
+`"accent"` and `"orange"`), whether borders are on by default, and
+whether an app can turn them off for its windows in `windows.apps`.
+
+#### Dimming
+
+Everything behind the focused window, other windows and the desktop,
+is a little darker, so the focused window stands out. It must stay
+subtle: with tiled windows you read the others too. It is one window of
+the app's own on each display, a translucent dark layer that clicks
+pass through, kept directly below the focused window's ring. The menu
+bar, the Dock, the taskbar and floating panels stay above it. A pinned
+window behind the focused one is dimmed too; its ring still shows that
+it's pinned.
+
+Proposed setting: `windows.dim`, a number from 0 to 1, how dark the
+layer is. `0` turns it off. Not decided: the default (around `0.1`),
+and whether light and dark mode need different amounts, since darkening
+shows less on dark windows.
+
+#### Prototype
+
+Mac repo, branch `prototype/borders`: `tools/border-preview.sh` draws
+the rings and the dimming with the settings above, plus how far the
+ring reaches under the window (`APP_BORDER_OVERLAP`).
+
+- macOS kept every ring directly below its window, with public APIs,
+  and never refused.
+- A radius of 16 with the ring stopping exactly at the window's edge
+  (overlap 0) looks right at every width tried. A radius of 8 left a
+  dark smear in each corner, from the window's shadow over the part of
+  the ring the window's rounder corner leaves showing. Reaching 1 point
+  under the window showed a second thin line through the window's
+  translucent edge pixels.
+- With dark windows, even dimming of `0.25` was acceptable, though a
+  lower amount is likely to be the choice.
+- Not tried yet: hiding while a window moves, Spaces and Mission
+  Control, and the pinned ring behind other windows.
 
 ### Decided in spec v24
 
