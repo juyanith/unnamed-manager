@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "windows": {
+    "apps": {
+      "com.apple.Safari": {
+        "border": "no"
+      }
+    }
+  },
+  "entries": [
+    {
+      "keys": "Meh+W",
+      "title": "Windows"
+    },
+    {
+      "keys": "Meh+W P",
+      "title": "Pin",
+      "action": "window-pin"
+    }
+  ]
+}

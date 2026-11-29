@@ -2,6 +2,46 @@
 
 Tags are `spec-v<N>`. Each app repo pins its `spec/` submodule to one.
 
+## spec-v25
+
+- **Pin Window** (`window.pin`): pins the focused window to its Space or
+  desktop, its place, or both, the default, with `pin`. Pressed again,
+  it unpins. A window pinned to its Space makes Send to Space and Follow
+  to Space fail. A window pinned in place makes Fill, Place, Move,
+  Resize and Swap Window fail, and Tidy Windows, Arrange Windows and
+  Undo Layout leave it alone. Pins aren't in the config: they last as
+  long as the window.
+- **The edge strip:** a window pinned in place that covers a whole side
+  of the usable area takes that strip, and Tidy Windows and Arrange
+  Windows lay out the rest. Strips are taken one at a time, in the order
+  the windows were pinned. Any other pinned window floats.
+- **Borders** (`windows.border`): rings around the focused window and
+  pinned ones, each kept directly below its window, with `width`,
+  `radius`, `focused` and `pinned`. Colors are hex, `"#RRGGBB"` or
+  `"#RRGGBBAA"`. Off by default: `width` is `0`. A `border` rule in
+  `windows.apps` turns them off for an app.
+- **Dimming** (`windows.dim`): a translucent layer behind the focused
+  window, from `0`, off and the default, to `1`.
+- Built-in names `window-pin`, `window-pin-space`,
+  `window-pin-position` and `window-pin-both`.
+- New rules `bad-color` and `bad-dim`. `negative-window-distance` also
+  covers the border's `width` and `radius`, and `bad-window-value`
+  covers `pin`. `version` stays `1`.
+- `config.schema.json` adds the action and the new settings. The title
+  says spec v25.
+- 188 fixtures (32 valid, 156 invalid). `valid/window-pin.json`,
+  `valid/window-border-defaults.json`,
+  `invalid/windows-border-color.json`,
+  `invalid/windows-border-color-short.json`,
+  `invalid/windows-border-width.json`,
+  `invalid/windows-border-field.json`, `invalid/windows-dim-range.json`,
+  `invalid/windows-app-border-type.json`,
+  `invalid/window-pin-value.json` and
+  `invalid/builtin-window-pin-all.json` are new.
+- Modifiers on step keys, proposed as spec v25, is now proposed as spec
+  v26.
+- Not yet supported by either app.
+
 ## spec-v24
 
 - **Tidy Windows** (`window.tidy`): you put windows roughly where you
