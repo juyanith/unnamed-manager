@@ -1642,9 +1642,10 @@ window behind the focused one is dimmed too; its ring still shows that
 it's pinned.
 
 Proposed setting: `windows.dim`, a number from 0 to 1, how dark the
-layer is. `0` turns it off. Not decided: the default (around `0.1`),
-and whether light and dark mode need different amounts, since darkening
-shows less on dark windows.
+layer is. `0` turns it off.
+
+Decided 2026-11-29: the default is `0.1`, and the same amount is used
+in light and dark mode.
 
 #### Prototype
 
