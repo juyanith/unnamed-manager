@@ -1644,8 +1644,12 @@ it's pinned.
 Proposed setting: `windows.dim`, a number from 0 to 1, how dark the
 layer is. `0` turns it off.
 
-Decided 2026-11-29: the default is `0.1`, and the same amount is used
-in light and dark mode.
+Decided 2026-11-29:
+
+- **Dimming is off by default.** `windows.dim` is `0` unless you set
+  it, as borders are off. `0.1` is the amount to start with when you
+  turn it on.
+- **One amount** for light and dark mode.
 
 #### Prototype
 
