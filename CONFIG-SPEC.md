@@ -1542,7 +1542,8 @@ after it closes, so a pin lasts until the window closes, its app quits,
 or this app quits. If an app should always be pinned, that could later
 be a rule in `windows.apps`, next to `minWidth`.
 
-**How other windows treat a pinned one.** Not decided. Three options:
+**How other windows treat a pinned one.** Decided 2026-11-29: the edge
+strip, option 3. The three options:
 
 1. **Float.** The other windows ignore it, as Tidy Windows does with a
    floating window, and may end up behind it. Simplest, but Tidy can
@@ -1551,7 +1552,7 @@ be a rule in `windows.apps`, next to `minWidth`.
    rectangle. A window in the middle of the display leaves a ring of
    space around it, and the layout becomes a puzzle. Too complex, the
    way Columns became.
-3. **Edge strip (recommended).** A pinned window that reaches an edge of
+3. **Edge strip (decided).** A pinned window that reaches an edge of
    the usable area, and covers that whole side to within one step,
    takes the strip from its far edge to that edge, rounded out to a
    step. Tidy Windows and Arrange Windows lay out the rest of the
@@ -1560,7 +1561,7 @@ be a rule in `windows.apps`, next to `minWidth`.
    floats, as in option 1. This covers the likely uses, such as a chat
    or terminal window down one side of a wide display.
 
-   **Several pinned windows (decided 2026-11-29): strips are taken one
+   **Several pinned windows (decided): strips are taken one
    at a time.** Each pinned window on the display is tested in the order
    it was pinned, against the area left after the strips before it: it
    must reach an edge of that area and cover that whole side, to within
