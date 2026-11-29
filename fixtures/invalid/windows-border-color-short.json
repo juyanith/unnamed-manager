@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "windows": {
+    "border": {
+      "width": 4,
+      "focused": "#F90"
+    }
+  },
+  "entries": [
+    {
+      "keys": "Meh+W",
+      "title": "Windows"
+    },
+    {
+      "keys": "Meh+W P",
+      "title": "Pin",
+      "action": "window-pin"
+    }
+  ]
+}

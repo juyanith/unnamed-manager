@@ -1,6 +1,6 @@
 {
   "$comment": "Every fixture and what an app must do with it. See CONFIG-SPEC.md, Fixtures.",
-  "spec": "v24",
+  "spec": "v25",
   "fixtures": [
     {
       "file": "valid/minimal.json",
@@ -1613,6 +1613,87 @@
         {
           "rule": "undefined-action",
           "subject": "Meh+W T"
+        }
+      ]
+    },
+    {
+      "file": "valid/window-pin.json",
+      "valid": true
+    },
+    {
+      "file": "valid/window-border-defaults.json",
+      "valid": true
+    },
+    {
+      "file": "invalid/windows-border-color.json",
+      "valid": false,
+      "errors": [
+        {
+          "rule": "bad-color"
+        }
+      ]
+    },
+    {
+      "file": "invalid/windows-border-color-short.json",
+      "valid": false,
+      "errors": [
+        {
+          "rule": "bad-color"
+        }
+      ]
+    },
+    {
+      "file": "invalid/windows-border-width.json",
+      "valid": false,
+      "errors": [
+        {
+          "rule": "negative-window-distance"
+        }
+      ]
+    },
+    {
+      "file": "invalid/windows-border-field.json",
+      "valid": false,
+      "errors": [
+        {
+          "rule": "unknown-field"
+        }
+      ]
+    },
+    {
+      "file": "invalid/windows-dim-range.json",
+      "valid": false,
+      "errors": [
+        {
+          "rule": "bad-dim"
+        }
+      ]
+    },
+    {
+      "file": "invalid/windows-app-border-type.json",
+      "valid": false,
+      "errors": [
+        {
+          "rule": "wrong-type"
+        }
+      ]
+    },
+    {
+      "file": "invalid/window-pin-value.json",
+      "valid": false,
+      "errors": [
+        {
+          "rule": "bad-window-value"
+        }
+      ]
+    },
+    {
+      "file": "invalid/builtin-window-pin-all.json",
+      "valid": false,
+      "errors": [
+        {
+          "rule": "undefined-action",
+          "subject": "Meh+W P"
         }
       ]
     }
