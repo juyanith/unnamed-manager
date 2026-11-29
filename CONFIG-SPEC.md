@@ -1598,14 +1598,27 @@ Proposed settings, in a new `windows.border` object:
 
 | Field | Type | Default | Meaning |
 | --- | --- | --- | --- |
-| `width` | number ≥ 0 | `4` | Points the ring reaches past the window's edges. `0` turns borders off. |
+| `width` | number ≥ 0 | `0` | Points the ring reaches past the window's edges. `0`, the default, turns borders off; `4` is a good start when you turn them on. |
 | `radius` | number ≥ 0 | `16` | The corner radius the ring assumes windows have. No public API on the Mac reads a window's real radius. |
-| `focused` | color | the accent color | The focused window's ring. |
-| `pinned` | color | orange | A pinned window's ring, also when it has focus. |
+| `focused` | color | the platform's accent color | The focused window's ring. |
+| `pinned` | color | `"#FF9500"` (orange) | A pinned window's ring, also when it has focus. |
 
-Not decided: how a color is written (such as `"#FF9500"`, or names like
-`"accent"` and `"orange"`), whether borders are on by default, and
-whether an app can turn them off for its windows in `windows.apps`.
+```json
+"windows": {
+  "border": { "width": 4, "radius": 16, "focused": "#0A84FF", "pinned": "#FF9500" }
+}
+```
+
+Decided 2026-11-29:
+
+- **Colors are hex,** written `"#RRGGBB"`, with six hex digits, upper
+  or lower case. A `focused` color that's left out follows the
+  platform's accent color, and changes when it does.
+- **Borders are off by default.** `width` is `0` unless you set it.
+
+Not decided: whether an app can turn borders off for its windows in
+`windows.apps`, and whether a color may have a seventh and eighth digit
+for opacity.
 
 #### Dimming
 
