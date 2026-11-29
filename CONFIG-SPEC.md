@@ -1509,7 +1509,8 @@ an app on spec v23 or older.
 
 ### Pin Window, borders and dimming
 
-A proposal, started 2026-11-29. Nothing here is decided yet. It has
+A proposal, started 2026-11-29. Little is decided yet; each decided
+point says so. It has
 three parts that work together: pinning a window, a border around the
 focused window and the pinned ones, and a faint dimming of everything
 behind the focused window.
@@ -1558,6 +1559,15 @@ be a rule in `windows.apps`, next to `minWidth`.
    the menu bar, the Dock and the taskbar. Any other pinned window
    floats, as in option 1. This covers the likely uses, such as a chat
    or terminal window down one side of a wide display.
+
+   **Several pinned windows (decided 2026-11-29): strips are taken one
+   at a time.** Each pinned window on the display is tested in the order
+   it was pinned, against the area left after the strips before it: it
+   must reach an edge of that area and cover that whole side, to within
+   one step. So a pin down each side leaves the middle, and a pin down
+   the left with one along the bottom leaves the top right. Two pins
+   side by side on the left take two strips, one after the other. A pin
+   that fails the test against what's left floats.
 
 #### Borders
 
