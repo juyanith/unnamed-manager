@@ -11,7 +11,7 @@ one, for the rule the manifest names.
 Spec v1 was the config format of Unnamed Launcher 0.2.0, written down for
 both platforms. Spec v2 adds window actions, the new file location, and
 what happens to an action a platform can't do. Spec v3 adds the gap that
-Place Window leaves around windows. Spec v4 settles the Windows app: how it names apps, which chords Windows reserves, and what `icon` names. Spec v5 lets Focus Window start with no focused window. Spec v6 adds its `first` and `last`, and orders windows left to right. Spec v7 renames Maximize to Fill (`window.fill`), which now leaves the gap; `window.maximize` still loads. Spec v8 adds Arrange Windows (`window.arrange`) and the two settings that limit its grid. Spec v9 lets its focused window stay where it is and take the spare cells there. Spec v10 adds Swap Window (`window.swap`), a `scope` for Focus Window, and the alert sound when either finds no window. Spec v11 adds built-in actions, which a binding names without defining them, and renames Focus Window's `direction` to `target`, which also takes a number. Spec v12 makes Focus Window and Swap Window skip windows you can't see, find directions by edges, and order windows in rows, with three settings for the distances. Spec v13 adds the `recent` target, the window used before, from a history of focused windows the app keeps. Spec v15 adds `windows.apps`, rules for each app that leave its windows out of Focus Window, Swap Window or Arrange Windows, in place of `windows.exclude` from spec v13 and v14, which no released app read. Spec v16 adds Quit on close, for the Mac only: `windows.quitOnClose`, its wait, and a `quit` rule in `windows.apps`. Spec v17 adds Switch Space (`space.switch`), which goes to the Space or virtual desktop to the left or right, as quickly as the platform allows. Spec v18 adds held menus (`hold`), which work while the leader's modifiers are held and choose when you let go, as the platforms' app switchers do, and lists (`list`), menus the app fills when they open, starting with Recent Windows. Spec v19 lets a list swap with the chosen window instead of focusing it (`choose`). Spec v20 adds Send to Space (`space.send`), which puts the focused window on another Space or virtual desktop, and can go with it (`follow`). Spec v21 makes dialogs candidates for Focus Window and Recent Windows, and never for Swap Window or Arrange Windows. Spec v22 lets Switch Space go to a Space or desktop by number. Spec v23 makes going with a sent window its own action, Follow to Space (`space.follow`), in place of Send to Space's `follow`. Spec v24 adds Tidy Windows (`window.tidy`), which snaps the windows into the layout their places suggest, and Undo Layout (`window.undo`); steps, which cut each display into equal parts; settings for each display (`windows.displays`); the smallest cell (`windows.minCell`) in place of `maxColumns` and `maxRows`; and a smallest size for each app. What's still open
+Place Window leaves around windows. Spec v4 settles the Windows app: how it names apps, which chords Windows reserves, and what `icon` names. Spec v5 lets Focus Window start with no focused window. Spec v6 adds its `first` and `last`, and orders windows left to right. Spec v7 renames Maximize to Fill (`window.fill`), which now leaves the gap; `window.maximize` still loads. Spec v8 adds Arrange Windows (`window.arrange`) and the two settings that limit its grid. Spec v9 lets its focused window stay where it is and take the spare cells there. Spec v10 adds Swap Window (`window.swap`), a `scope` for Focus Window, and the alert sound when either finds no window. Spec v11 adds built-in actions, which a binding names without defining them, and renames Focus Window's `direction` to `target`, which also takes a number. Spec v12 makes Focus Window and Swap Window skip windows you can't see, find directions by edges, and order windows in rows, with three settings for the distances. Spec v13 adds the `recent` target, the window used before, from a history of focused windows the app keeps. Spec v15 adds `windows.apps`, rules for each app that leave its windows out of Focus Window, Swap Window or Arrange Windows, in place of `windows.exclude` from spec v13 and v14, which no released app read. Spec v16 adds Quit on close, for the Mac only: `windows.quitOnClose`, its wait, and a `quit` rule in `windows.apps`. Spec v17 adds Switch Space (`space.switch`), which goes to the Space or virtual desktop to the left or right, as quickly as the platform allows. Spec v18 adds held menus (`hold`), which work while the leader's modifiers are held and choose when you let go, as the platforms' app switchers do, and lists (`list`), menus the app fills when they open, starting with Recent Windows. Spec v19 lets a list swap with the chosen window instead of focusing it (`choose`). Spec v20 adds Send to Space (`space.send`), which puts the focused window on another Space or virtual desktop, and can go with it (`follow`). Spec v21 makes dialogs candidates for Focus Window and Recent Windows, and never for Swap Window or Arrange Windows. Spec v22 lets Switch Space go to a Space or desktop by number. Spec v23 makes going with a sent window its own action, Follow to Space (`space.follow`), in place of Send to Space's `follow`. Spec v24 adds Tidy Windows (`window.tidy`), which snaps the windows into the layout their places suggest, and Undo Layout (`window.undo`); steps, which cut each display into equal parts; settings for each display (`windows.displays`); the smallest cell (`windows.minCell`) in place of `maxColumns` and `maxRows`; and a smallest size for each app. Spec v25 adds Pin Window (`window.pin`), which keeps a window on its Space or in its place; borders around the focused window and pinned ones (`windows.border`); and a faint dimming behind the focused window (`windows.dim`). What's still open
 is in [Planned](#planned) until it's settled and moved
 up into the spec.
 
@@ -105,6 +105,8 @@ Spec v3.
 | `gap` | number ≥ 0 | `8` | Points that [Place Window](#windowplace) and [Fill](#windowfill) leave between a window and the usable area's edges, and between windows placed side by side. `0` places windows edge to edge. |
 | `minCell` | object | `{ "across": 6, "down": 6 }` | Spec v24. The smallest cell [Arrange Windows](#windowarrange) makes, in [steps](#steps): `across` and `down`, each an integer from 1 to 96. It sets the most columns and rows it picks. |
 | `displays` | object | `{}` | Spec v24. Settings for each display, keyed by its size in points: see [Steps](#steps). |
+| `border` | object | `{}` | Spec v25. Rings around the focused window and pinned ones: see [Borders and dimming](#borders-and-dimming). Off unless its `width` is above `0`. |
+| `dim` | number from 0 to 1 | `0` | Spec v25. How dark the layer behind the focused window is: see [Borders and dimming](#borders-and-dimming). `0` turns it off. |
 | `maxColumns`, `maxRows` | integer from 1 to 8 | | Spec v8 to v23: the most columns and rows Arrange Windows picked. From spec v24 they still load, with the `retired-setting` warning, and do nothing: `minCell` takes their place. An app drops them when it saves the file. |
 | `minVisible` | number ≥ 0 | `20` | Spec v12. Points on a side of the square a window's visible part must hold for [Focus Window](#windowfocus) and [Swap Window](#windowswap) to count it, and points it must share with the focused window to be in line. `0` counts any window with some part showing. |
 | `rowTolerance` | number ≥ 0 | `20` | Spec v12. Windows whose tops are within this many points share a row in Focus Window's order. |
@@ -121,6 +123,7 @@ Each app in `windows.apps` takes these rules, all optional:
 | `swap` | boolean | `true` | `false`: [Swap Window](#windowswap) never moves the app's windows, as the window swapped with or as the focused one. |
 | `arrange` | boolean | `true` | `false`: [Arrange Windows](#windowarrange) never counts or moves the app's windows. |
 | `quit` | boolean | `true` | Spec v16, Mac only. `false`: [Quit on close](#quit-on-close) never quits the app. |
+| `border` | boolean | `true` | Spec v25. `false`: the app's windows never get a [border](#borders-and-dimming), focused or pinned. |
 | `minWidth`, `minHeight` | number ≥ 0 | `0` | Spec v24. The smallest width and height, in points, that [Arrange Windows](#windowarrange) and [Tidy Windows](#windowtidy) give the app's windows, rounded up to whole steps. For an app that needs room, such as a video editor. `0` sets none. |
 
 - The rules are separate: an app left out of one still takes part in
@@ -131,7 +134,8 @@ Each app in `windows.apps` takes these rules, all optional:
 - When an app saves the file, it writes every rule its platform has for
   each app listed (four on the Mac, three on Windows), so an app with
   every rule `true` stays listed. It writes `minWidth` and `minHeight`
-  only when they aren't `0`.
+  only when they aren't `0`, and `border` (spec v25) only when it's
+  `false`.
 
 ```json
 "windows": {
@@ -170,6 +174,67 @@ its bundle, is kept too. The app's windows are counted
   }
 }
 ```
+
+#### Borders and dimming
+
+Spec v25. Two ways to see which window has focus, both off by default.
+
+**Borders** are rings around the focused window and around each
+[pinned window](#windowpin). They're set in `windows.border`, an object
+with these fields, all optional:
+
+| Field | Type | Default | Meaning |
+| --- | --- | --- | --- |
+| `width` | number ≥ 0 | `0` | Points the ring reaches past the window's edges. `0` turns borders off; `4` is a good start. |
+| `radius` | number ≥ 0 | `16` | The corner radius the ring assumes windows have. |
+| `focused` | color | the platform's accent color | The focused window's ring. |
+| `pinned` | color | `"#FF9500"` | A pinned window's ring, also when it has focus. |
+
+```json
+"windows": {
+  "border": { "width": 4, "radius": 16, "focused": "#0A84FF", "pinned": "#FF9500" },
+  "dim": 0.1
+}
+```
+
+- **A color** is a string: `#`, then six hex digits for red, green and
+  blue, or eight with two more for opacity, from `00` clear to `FF`
+  solid, such as `"#FF950080"`. Upper or lower case. A `focused` color
+  that's left out follows the platform's accent color, and changes when
+  it does.
+- **Each ring is kept directly below its window,** and a little bigger,
+  so only a ring sticks out. Anything in front of the window covers its
+  ring too, so a pinned window's ring shows only where the window does.
+  A radius that doesn't quite match the window's makes the ring's
+  corners look thicker, never a gap. The window's own shadow and edge
+  line draw over the ring. Both platforms can do this with public
+  calls: `order(_:relativeTo:)` on the Mac, `SetWindowPos` on Windows.
+- **The ring stops at the window's edge.** It doesn't reach under the
+  window, since a window's edge pixels can be translucent.
+- **A ring hides while its window moves or resizes,** and shows again
+  once the window stops.
+- **Clicks pass through** a ring, and it never takes focus or shows in
+  the platform's window switchers.
+- **No ring** for an app with `"border": false` in `windows.apps`, a
+  window in full screen, or a minimized one.
+
+**Dimming** makes everything behind the focused window, other windows
+and the desktop, a little darker, so the focused window stands out.
+`windows.dim` is how dark, from `0`, off, to `1`; `0.1` is a good start.
+One amount serves light and dark mode.
+
+- It's one translucent dark layer on each display, kept directly below
+  the focused window's ring, or below the window when it has none.
+  Clicks pass through it.
+- The menu bar, the Dock, the taskbar and floating panels stay above
+  it. A pinned window behind the focused one is dimmed too; its ring
+  still shows that it's pinned.
+- With no focused window, nothing is dimmed.
+
+A `width` or `radius` below `0` is `negative-window-distance`. A color
+that isn't `#` and six or eight hex digits is `bad-color`, such as
+`"orange"` or `"#F90"`. A `dim` below 0 or above 1 is `bad-dim`. A
+field in `windows.border` that isn't one of these is `unknown-field`.
 
 ## Keys
 
@@ -548,6 +613,7 @@ default. Names are case-sensitive, like ids.
 | `window.arrange` | `count` | `window-arrange`, and `window-arrange-` and a count from 2 to 8 or `all` | `window-arrange-3`, `window-arrange-all` |
 | `window.tidy` | none | `window-tidy` (spec v24) | Tidy Windows |
 | `window.undo` | none | `window-undo` (spec v24) | Undo Layout |
+| `window.pin` | `pin` | `window-pin`, and `window-pin-` and a value (spec v25) | `window-pin` pins both, `window-pin-space`, `window-pin-position` |
 | `window.focus` | `target` | `window-focus-` and a target: a word, or a number from 1 | `window-focus-left`, `window-focus-next`, `window-focus-recent`, `window-focus-2` |
 | `window.swap` | `target` | `window-swap-` and a target | `window-swap-left`, `window-swap-first`, `window-swap-recent`, `window-swap-3` |
 | `space.switch` | `target` | `space-switch-left`, `space-switch-right` (spec v17), and `space-switch-` and a number from 1 (spec v22) | `space-switch-1` |
@@ -593,6 +659,12 @@ the screen when that's turned on in Accessibility settings, and
 `MessageBeep(MB_OK)` on Windows. Other failures, such as no focused
 window, don't play it.
 
+**A pinned window** (spec v25, see [Pin Window](#windowpin)): an
+action that would move the window to another Space or desktop, or move
+or resize it on its own, fails when the window is pinned for that, with
+the alert sound when `ui.errorBell` is on, and a message that the window
+is pinned. Nothing moves. Minimize Window still works.
+
 **The focus history** (spec v13): while it runs, the app keeps the
 windows that had focus, the most recent first, each window once. A
 window goes first each time it gets focus, however it got it: a click,
@@ -611,6 +683,7 @@ the last few windows, but at least 10. Focus Window's and Swap Window's
 | `window.resize` | Resize Window | `to`, `by` or `step`; `anchor`; `widths` | Resizes the window. |
 | `window.arrange` | Arrange Windows | `count`, `groups`, `layout` | Lays out the windows used last, on the focused window's display, in a grid (spec v8). |
 | `window.tidy` | Tidy Windows | none | Snaps the windows on the focused window's display into the columns and rows their places suggest (spec v24). |
+| `window.pin` | Pin Window | `pin` (default `both`) | Pins the focused window to its Space or desktop, its place, or both, or unpins it (spec v25). |
 | `window.undo` | Undo Layout | none | Puts back the windows the last Tidy Windows or Arrange Windows moved on the focused window's display, and puts the layout back when pressed again (spec v24). |
 | `window.focus` | Focus Window | `target` (required; `direction` before spec v11), `scope` | Focuses the nearest window in a direction, the next or previous one, the first or last one, one by number, or the window used before (spec v13). |
 | `window.swap` | Swap Window | `target` (required), `scope` | Trades place and size with the window in a direction, the next or previous one, the first or last one, one by number (spec v10), or the window used before (spec v13). |
@@ -808,6 +881,10 @@ doesn't change.
   change what Arrange Windows does. When the focused window's app is
   left out, its display is still the one arranged, and the candidate in
   front of the others there counts as the focused one.
+- **Pinned in place** (spec v25): a window pinned in place is never
+  counted or moved, and may take a strip of the usable area: see [the
+  edge strip](#windowpin). When the focused window is pinned, the
+  candidate in front of the others counts as the focused one.
 - **The limits** (spec v24): the most columns is the display's steps
   across divided by its `minCell.across`, rounded down, and the most rows
   its steps down divided by `minCell.down`, at least 1 each. With the
@@ -898,7 +975,8 @@ an [undo](#windowundo). Focus doesn't change.
 
 - **The windows** are Arrange Windows' candidates on that display: every
   one, not only the ones used last. Dialogs and the windows of an app
-  with `"arrange": false` are never counted or moved. With no candidate,
+  with `"arrange": false` are never counted or moved. Nor are windows
+  pinned in place (spec v25): see [the edge strip](#windowpin). With no candidate,
   the action fails ("No window to tidy."). Only the part of a window on
   the usable area counts.
 - **Find the cuts.** Look for a vertical line that splits the windows
@@ -991,8 +1069,69 @@ focused window's display. Focus doesn't change.
   Window does.
 - **Not kept when the app quits.** The app keeps no state but the
   config file.
+- **A window pinned in place** since the layout stays where it is
+  (spec v25).
 - Only Tidy Windows and Arrange Windows set it. Fill restores on its
   own.
+
+#### `window.pin`
+
+Spec v25. Pin Window turns a pin on or off for the focused window. A pin
+has two parts:
+
+| Field | Type | Default | Meaning |
+| --- | --- | --- | --- |
+| `pin` | `space`, `position`, `both` | `both` | What to pin: the window's Space or desktop, its place, or both. |
+
+- **Pinned to its Space** (Windows: its desktop): [Send to
+  Space](#spacesend) and [Follow to Space](#spacefollow) fail for the
+  window, as [A pinned window](#window-actions) says. The pin only stops
+  this app's actions. Mission Control and Task View can still move the
+  window; the app doesn't fight the platform.
+- **Pinned in place:** Fill, Place Window, Move Window, Resize Window,
+  and Swap Window, as the focused window or the one swapped with, fail
+  for the window. [Tidy Windows](#windowtidy) and [Arrange
+  Windows](#windowarrange) never move it, and [Undo Layout](#windowundo)
+  leaves it alone. Dragging it with the mouse still works, and it stays
+  pinned where you leave it.
+- **A toggle:** when the window already has every part `pin` names,
+  Pin Window takes those parts off. Otherwise it adds them. So
+  `window-pin` on a window pinned in place only pins its Space too, and
+  pressed again unpins both.
+- **Pins aren't in the config.** A window has no name that lasts after
+  it closes, so a pin lasts until the window closes, its app quits, or
+  this app quits.
+- With no focused window, the action fails, as any window action does.
+- A [border](#borders-and-dimming) shows which windows are pinned, when
+  borders are on.
+
+**The edge strip.** How Tidy Windows and Arrange Windows treat a window
+pinned in place on their display:
+
+- **A pinned window that covers a side** of the usable area, to within
+  one step, takes a strip from its far edge to that edge, rounded out to
+  a step. It covers a side when it reaches that edge, within one step,
+  and runs its whole length, within one step at each end. Tidy Windows
+  and Arrange Windows lay out the rest of the usable area, which is
+  still a rectangle, as they already leave out the menu bar, the Dock
+  and the taskbar.
+- **Strips are taken one at a time,** in the order the windows were
+  pinned. Each window is tested against the area left after the strips
+  before it. So a pin down each side leaves the middle, and a pin down
+  the left with one along the bottom leaves the top right.
+- **Any other pinned window floats:** it doesn't move, and the others
+  are laid out as if it weren't there, so some can end up behind it.
+- A window pinned only to its Space takes part in both as any window
+  does.
+
+```
+┌────────┬───────────────────────────────┐
+│        │                               │
+│ pinned │   Tidy and Arrange lay out    │
+│  chat  │   the other windows here      │
+│        │                               │
+└────────┴───────────────────────────────┘
+```
 
 #### `window.focus`
 
@@ -1234,7 +1373,8 @@ Spec v20.
   `recent` target can go back to it on its new Space.
 - **These fail, with the alert sound:** no focused window; a number past
   the last desktop; a window in full screen, or set to show on every
-  Space or desktop; or the platform refusing the move.
+  Space or desktop; a window pinned to its Space (spec v25); or the
+  platform refusing the move.
 - **Nothing happens, with no sound,** when the window is already there,
   or at the first or last Space for `left` or `right`. It doesn't wrap.
 - **However the platform allows:** the platform has no public way to do
@@ -1314,7 +1454,9 @@ stop a config from loading.
 | `negative-gap` | `windows.gap` is negative. |
 | `bad-window-limit` | `windows.maxColumns` or `windows.maxRows` isn't from 1 to 8. Or, from spec v24, an `across` or `down` in `windows.minCell` or in a display's `steps` or `minCell` isn't from 1 to 96. |
 | `bad-display-key` | Spec v24. A key in `windows.displays` isn't a width, a lowercase `x` and a height, each a whole number from 1, such as `"3840x1080"`. |
-| `negative-window-distance` | `windows.minVisible`, `windows.rowTolerance` or `windows.tieTolerance` is negative (spec v12), or an app's `minWidth` or `minHeight` in `windows.apps` is (spec v24). |
+| `negative-window-distance` | `windows.minVisible`, `windows.rowTolerance` or `windows.tieTolerance` is negative (spec v12), or an app's `minWidth` or `minHeight` in `windows.apps` is (spec v24), or `windows.border`'s `width` or `radius` is (spec v25). |
+| `bad-color` | Spec v25. A color in `windows.border` isn't `#` and six or eight hex digits, such as `"orange"` or `"#F90"`. |
+| `bad-dim` | Spec v25. `windows.dim` is below 0 or above 1. |
 | `bad-ui-value` | `theme` or `position` isn't one of its values. |
 | `reserved-chord` | A leader or direct binding uses a chord this platform reserves. |
 | `undefined-action` | A binding names an action that isn't in `actions` and isn't a [built-in action](#built-in-actions). |
@@ -1328,7 +1470,7 @@ stop a config from loading.
 | `bad-app-id` | Windows only: an `exe` doesn't end in `.exe`, an `appId` is blank, or a context's `apps` has a blank string, or a key in `windows.apps` (spec v15) is blank. |
 | `bad-icon` | Windows only: an entry's `icon` is neither a `U+` code point nor a path. |
 | `bad-fraction` | A fraction is out of its range, a `frame` runs past the usable area, or `widths` is empty. |
-| `bad-window-value` | A window action's `preset`, `direction`, `step`, `anchor`, `layout` or `scope` isn't one of its values, or a `target` (or `direction`) is neither one of its words nor an integer from 1, such as `0` or the string `"2"`. Or Arrange Windows' `count` isn't `"all"` or from 2 to 8, or its `groups` isn't from 1 to 8, or is more than a `count` that's a number. Or Switch Space's `target` is neither `left`, `right` (spec v17) nor an integer from 1 (spec v22), such as `0`, `"up"` or `"2"`. Or Send to Space's or Follow to Space's `target` is neither `left`, `right` nor an integer from 1 (spec v20, v23), such as `0`, `"up"` or `"2"`. |
+| `bad-window-value` | A window action's `preset`, `direction`, `step`, `anchor`, `layout` or `scope` isn't one of its values, or a `target` (or `direction`) is neither one of its words nor an integer from 1, such as `0` or the string `"2"`. Or Arrange Windows' `count` isn't `"all"` or from 2 to 8, or its `groups` isn't from 1 to 8, or is more than a `count` that's a number. Or Switch Space's `target` is neither `left`, `right` (spec v17) nor an integer from 1 (spec v22), such as `0`, `"up"` or `"2"`. Or Send to Space's or Follow to Space's `target` is neither `left`, `right` nor an integer from 1 (spec v20, v23), such as `0`, `"up"` or `"2"`. Or Pin Window's `pin` isn't `space`, `position` or `both` (spec v25). |
 | `unsupported-action` | An action's `type` is in the spec, but this platform's app can't do it yet. |
 
 ### Warnings
@@ -1372,8 +1514,8 @@ checks valid against invalid, and subjects where it can.
 
 ## Versions
 
-`version` stays `1` in spec v2 to v24. They only add: new action types, new fields,
-the optional `windows` object and its settings, new rules, new values for `direction`, what Focus Window does with no focused window, when the alert sound plays, built-in action names, a new name for a type or a field whose old name still loads, which windows Focus Window and Swap Window see and their order (spec v6 and v12), a history of focused windows that the app keeps (spec v13), a family for Spaces (spec v17), held menus and lists, two new entry fields (spec v18), a list field (spec v19), Send to Space (spec v20), numbers for Switch Space (spec v22), Follow to Space (spec v23), and Tidy Windows, Undo Layout, steps, settings for each display and a smallest size for each app (spec v24). Spec v15 drops `windows.exclude`, from spec v13 and v14, which no released app read; a file with it is `unknown-field`. Spec v23 drops Send to Space's `follow` the same way, while the format is still young: a file with it is `unknown-field`. Spec v24 stops using `windows.maxColumns` and `windows.maxRows`: they still load, with a warning, and an older app that finds neither uses its defaults. Spec v24 also puts Arrange Windows' cells on steps and lets `"count": "all"` go past 8: no field changes meaning. Spec v7 also makes `window.maximize` leave the gap: no field changed meaning, and an old app still reads the file. An app that doesn't know a type rejects the config with
+`version` stays `1` in spec v2 to v25. They only add: new action types, new fields,
+the optional `windows` object and its settings, new rules, new values for `direction`, what Focus Window does with no focused window, when the alert sound plays, built-in action names, a new name for a type or a field whose old name still loads, which windows Focus Window and Swap Window see and their order (spec v6 and v12), a history of focused windows that the app keeps (spec v13), a family for Spaces (spec v17), held menus and lists, two new entry fields (spec v18), a list field (spec v19), Send to Space (spec v20), numbers for Switch Space (spec v22), Follow to Space (spec v23), and Tidy Windows, Undo Layout, steps, settings for each display and a smallest size for each app (spec v24), and Pin Window, borders and dimming (spec v25). Spec v15 drops `windows.exclude`, from spec v13 and v14, which no released app read; a file with it is `unknown-field`. Spec v23 drops Send to Space's `follow` the same way, while the format is still young: a file with it is `unknown-field`. Spec v24 stops using `windows.maxColumns` and `windows.maxRows`: they still load, with a warning, and an older app that finds neither uses its defaults. Spec v24 also puts Arrange Windows' cells on steps and lets `"count": "all"` go past 8: no field changes meaning. Spec v7 also makes `window.maximize` leave the gap: no field changed meaning, and an old app still reads the file. An app that doesn't know a type rejects the config with
 `unknown-action-type`, which says what's wrong. `version` changes only
 when an existing field changes meaning, so an old app never reads a new
 file the wrong way.
@@ -1416,12 +1558,10 @@ when it's decided.
   (spec v22).
 - **Modifiers on step keys,** so `T` and `Shift+T` can be two entries in
   one menu. See below.
-- **Pin Window, borders and dimming,** so a window can stay on its Space
-  or in its place, and you can see which window has focus. See below.
 
 ### Modifiers on step keys
 
-A proposal for spec v25. Today only the first chord has modifiers, and a
+A proposal for spec v26. Today only the first chord has modifiers, and a
 step key with modifiers is `step-modifiers`. This would let a step key
 be a chord too: `CAG+Space T` focuses Terminal and `CAG+Space Shift+T`
 opens a new one, with no extra level for the second.
@@ -1507,168 +1647,62 @@ an app on spec v23 or older.
    a letter types a character on the Mac, but the tap consumes the key
    before any app sees it, so it should. Needs a test on the Mac.
 
-### Pin Window, borders and dimming
+### Decided in spec v25
 
-A proposal, started 2026-11-29. Little is decided yet; each decided
-point says so. It has
-three parts that work together: pinning a window, a border around the
-focused window and the pinned ones, and a faint dimming of everything
-behind the focused window.
+Pin Window, borders and dimming started as a proposal on 2026-11-29,
+out of the wish to keep a window where it is while Tidy Windows and
+Send to Space move others, and to see which window has focus.
 
-#### Pin Window
+1. ~~What does a pin stop?~~ Two parts, a window's Space and its place,
+   with `pin` choosing `space`, `position` or `both`, and `both` the
+   default. A pin only stops this app's actions: dragging the window,
+   Mission Control and Task View still work, so the app never fights the
+   platform. An action aimed at a pinned window fails rather than
+   moving it, so a pin means the same thing everywhere.
+2. ~~Kept in the config?~~ No. A window has no identity that lasts after
+   it closes, so a pin lasts as long as the window. A rule for an app
+   that's always pinned could come later, in `windows.apps`.
+3. ~~How do other windows treat a pinned one?~~ The edge strip. Three
+   options were weighed: floating, where others ignore it and may end
+   behind it, which can bury windows; a full obstacle, where the layout
+   works around its rectangle, which turns a window in the middle into
+   a puzzle, the complexity that paused Columns; and the edge strip,
+   where a pin covering a whole side takes that strip and any other
+   pin floats. The strip keeps the layout area a rectangle and covers
+   the likely uses, such as a chat or terminal window down one side of
+   a wide display.
+4. ~~Several pinned windows?~~ Strips are taken one at a time, in the
+   order the windows were pinned, each tested against the area left.
+5. ~~How do you see a pin?~~ A ring in another color, as part of
+   borders.
+6. ~~Draw a ring above the window or below it?~~ Below, kept directly
+   under the window it belongs to. A radius that doesn't match only
+   thickens the corners, and windows in front cover the ring, which a
+   pinned window behind others needs. Both platforms can order a window
+   directly below another app's window with public calls. Windows 11's
+   own colored border is only 1 pixel wide, and some apps draw their
+   own frames, so the Windows app draws rings too. Windows 10 isn't
+   supported.
+7. ~~Settings?~~ `windows.border` with `width`, `radius`, `focused` and
+   `pinned`. Colors are hex, `"#RRGGBB"` or `"#RRGGBBAA"` with
+   opacity. Borders are off by default: `width` is `0`. An app can turn
+   them off with a `border` rule in `windows.apps`.
+8. ~~Dimming?~~ A translucent layer behind the focused window, on each
+   display. `windows.dim`, off by default, `0.1` a good start, one
+   amount for light and dark mode. It must stay subtle: with tiled
+   windows you read the others too.
 
-**The action,** Pin Window (`window.pin`, built-in name `window-pin`),
-turns a pin on or off for the focused window. A pin has two parts:
-
-- **Pinned to its Space** (Windows: its desktop). [Send to
-  Space](#spacesend) and [Follow to Space](#spacefollow) refuse the
-  window: nothing moves, and the action fails with a message that says
-  the window is pinned. The pin only stops this app's actions. You can
-  still drag the window to another Space in Mission Control, or to
-  another desktop in Task View; the app doesn't fight the platform.
-- **Pinned in place.** [Tidy Windows](#windowtidy), [Arrange
-  Windows](#windowarrange) and [Fill](#windowfill) never move or resize
-  the window, and [Undo Layout](#windowundo) has nothing to undo for it.
-  An action aimed at the window itself, such as Place Window, fails the
-  same way, so a pin means the same thing everywhere. Unpin it first to
-  move it with an action. Dragging it with the mouse still works, and it
-  stays pinned in its new place.
-
-One option, `pin`, with `"space"`, `"position"` or `"both"`. Decided
-2026-11-29: `"both"` is the default. Running the action on a pinned
-window unpins it.
-
-**Pins aren't in the config.** A window has no identity that lasts
-after it closes, so a pin lasts until the window closes, its app quits,
-or this app quits. If an app should always be pinned, that could later
-be a rule in `windows.apps`, next to `minWidth`.
-
-**How other windows treat a pinned one.** Decided 2026-11-29: the edge
-strip, option 3. The three options:
-
-1. **Float.** The other windows ignore it, as Tidy Windows does with a
-   floating window, and may end up behind it. Simplest, but Tidy can
-   bury windows behind the pinned one.
-2. **Full obstacle.** The layout leaves out the pinned window's
-   rectangle. A window in the middle of the display leaves a ring of
-   space around it, and the layout becomes a puzzle. Too complex, the
-   way Columns became.
-3. **Edge strip (decided).** A pinned window that reaches an edge of
-   the usable area, and covers that whole side to within one step,
-   takes the strip from its far edge to that edge, rounded out to a
-   step. Tidy Windows and Arrange Windows lay out the rest of the
-   usable area, which is still a rectangle, as they already do around
-   the menu bar, the Dock and the taskbar. Any other pinned window
-   floats, as in option 1. This covers the likely uses, such as a chat
-   or terminal window down one side of a wide display.
-
-   **Several pinned windows (decided): strips are taken one
-   at a time.** Each pinned window on the display is tested in the order
-   it was pinned, against the area left after the strips before it: it
-   must reach an edge of that area and cover that whole side, to within
-   one step. So a pin down each side leaves the middle, and a pin down
-   the left with one along the bottom leaves the top right. Two pins
-   side by side on the left take two strips, one after the other. A pin
-   that fails the test against what's left floats.
-
-#### Borders
-
-A ring around the focused window, in the accent color by default, and
-a ring in another color around each pinned window. Each ring is a
-window of the app's own, with nothing inside the ring, that clicks pass
-through, kept **directly below** the window it belongs to, and a little
-bigger:
-
-- A corner radius that doesn't quite match the window's only makes the
-  ring's corners look thicker; it never leaves a gap.
-- Anything in front of the window covers its ring too, so the ring of a
-  pinned window behind others shows only where the window shows.
-- Both platforms can place a window directly below another app's
-  window with public APIs: `order(_:relativeTo:)` on the Mac and
-  `SetWindowPos` on Windows.
-- The window's own shadow and edge line draw over the ring. With a
-  radius close to the window's, that only darkens the ring evenly.
-- A ring hides while its window moves or resizes, and shows again once
-  it stops.
-- Windows 11 can color a window's own border, but only 1 pixel wide,
-  and some apps draw their own frames, so the Windows app draws rings
-  too. Windows 10 isn't supported.
-
-Proposed settings, in a new `windows.border` object:
-
-| Field | Type | Default | Meaning |
-| --- | --- | --- | --- |
-| `width` | number ≥ 0 | `0` | Points the ring reaches past the window's edges. `0`, the default, turns borders off; `4` is a good start when you turn them on. |
-| `radius` | number ≥ 0 | `16` | The corner radius the ring assumes windows have. No public API on the Mac reads a window's real radius. |
-| `focused` | color | the platform's accent color | The focused window's ring. |
-| `pinned` | color | `"#FF9500"` (orange) | A pinned window's ring, also when it has focus. |
-
-```json
-"windows": {
-  "border": { "width": 4, "radius": 16, "focused": "#0A84FF", "pinned": "#FF9500" }
-}
-```
-
-Decided 2026-11-29:
-
-- **Colors are hex,** written `"#RRGGBB"`, or `"#RRGGBBAA"` with two
-  more digits for opacity, `00` clear to `FF` solid. Upper or lower
-  case. A `focused` color that's left out follows the platform's accent
-  color, and changes when it does.
-- **Borders are off by default.** `width` is `0` unless you set it.
-- **An app can turn borders off** for its windows with a `border` rule
-  in `windows.apps`, `true` by default. With `false`, the app's windows
-  never get a ring, focused or pinned. Dimming still goes behind the
-  focused window, so it still stands out. The rule works as the others
-  do: a value that isn't `true` or `false` is `wrong-type`.
-
-```json
-"windows": {
-  "apps": {
-    "com.apple.FinalCut": { "focus": true, "swap": true, "arrange": true, "border": false }
-  }
-}
-```
-
-#### Dimming
-
-Everything behind the focused window, other windows and the desktop,
-is a little darker, so the focused window stands out. It must stay
-subtle: with tiled windows you read the others too. It is one window of
-the app's own on each display, a translucent dark layer that clicks
-pass through, kept directly below the focused window's ring. The menu
-bar, the Dock, the taskbar and floating panels stay above it. A pinned
-window behind the focused one is dimmed too; its ring still shows that
-it's pinned.
-
-Proposed setting: `windows.dim`, a number from 0 to 1, how dark the
-layer is. `0` turns it off.
-
-Decided 2026-11-29:
-
-- **Dimming is off by default.** `windows.dim` is `0` unless you set
-  it, as borders are off. `0.1` is the amount to start with when you
-  turn it on.
-- **One amount** for light and dark mode.
-
-#### Prototype
-
-Mac repo, branch `prototype/borders`: `tools/border-preview.sh` draws
-the rings and the dimming with the settings above, plus how far the
-ring reaches under the window (`APP_BORDER_OVERLAP`).
-
-- macOS kept every ring directly below its window, with public APIs,
-  and never refused.
-- A radius of 16 with the ring stopping exactly at the window's edge
-  (overlap 0) looks right at every width tried. A radius of 8 left a
-  dark smear in each corner, from the window's shadow over the part of
-  the ring the window's rounder corner leaves showing. Reaching 1 point
-  under the window showed a second thin line through the window's
-  translucent edge pixels.
-- With dark windows, even dimming of `0.25` was acceptable, though a
-  lower amount is likely to be the choice.
-- Not tried yet: hiding while a window moves, Spaces and Mission
-  Control, and the pinned ring behind other windows.
+**The prototype** (Mac repo, branch `prototype/borders`,
+`tools/border-preview.sh`) drew both rings and the dimming. macOS kept
+every ring directly below its window with public calls, and never
+refused. A radius of 16 with the ring stopping at the window's edge
+looked right at every width tried. A radius of 8 left a dark smear in
+each corner, from the window's shadow over the part of the ring the
+window's rounder corner left showing. Reaching 1 point under the window
+showed a second thin line through the window's translucent edge. With
+dark windows, even dimming of `0.25` was acceptable. Not tried: hiding
+while a window moves, Spaces and Mission Control, and a pinned ring
+behind other windows.
 
 ### Decided in spec v24
 
