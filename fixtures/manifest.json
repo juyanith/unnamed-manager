@@ -1,6 +1,6 @@
 {
   "$comment": "Every fixture and what an app must do with it. See CONFIG-SPEC.md, Fixtures.",
-  "spec": "v25",
+  "spec": "v26",
   "fixtures": [
     {
       "file": "valid/minimal.json",
@@ -1625,6 +1625,10 @@
       "valid": true
     },
     {
+      "file": "valid/window-border-place.json",
+      "valid": true
+    },
+    {
       "file": "invalid/windows-border-color.json",
       "valid": false,
       "errors": [
@@ -1648,6 +1652,15 @@
       "errors": [
         {
           "rule": "negative-window-distance"
+        }
+      ]
+    },
+    {
+      "file": "invalid/windows-border-place.json",
+      "valid": false,
+      "errors": [
+        {
+          "rule": "bad-border-value"
         }
       ]
     },

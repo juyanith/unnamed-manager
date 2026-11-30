@@ -2,6 +2,22 @@
 
 Tags are `spec-v<N>`. Each app repo pins its `spec/` submodule to one.
 
+## spec-v26
+
+- **Where a border sits** (`windows.border.place`): `below`, the
+  default and the only choice in spec v25, or `above` its window. Above
+  draws over the window's shadow, so the ring is one even color; the
+  window no longer hides a corner radius that doesn't match. The ring
+  stops at the window's edge either way.
+- New rule `bad-border-value`: a `place` that isn't `below` or `above`.
+  `version` stays `1`.
+- `config.schema.json` adds `place`. The title says spec v26.
+- 190 fixtures (33 valid, 157 invalid). `valid/window-border-place.json`
+  and `invalid/windows-border-place.json` are new.
+- Modifiers on step keys, proposed as spec v26, is now proposed as spec
+  v27.
+- Not yet supported by either app.
+
 ## spec-v25
 
 - **Pin Window** (`window.pin`): pins the focused window to its Space or

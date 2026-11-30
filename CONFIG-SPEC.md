@@ -11,7 +11,7 @@ one, for the rule the manifest names.
 Spec v1 was the config format of Unnamed Launcher 0.2.0, written down for
 both platforms. Spec v2 adds window actions, the new file location, and
 what happens to an action a platform can't do. Spec v3 adds the gap that
-Place Window leaves around windows. Spec v4 settles the Windows app: how it names apps, which chords Windows reserves, and what `icon` names. Spec v5 lets Focus Window start with no focused window. Spec v6 adds its `first` and `last`, and orders windows left to right. Spec v7 renames Maximize to Fill (`window.fill`), which now leaves the gap; `window.maximize` still loads. Spec v8 adds Arrange Windows (`window.arrange`) and the two settings that limit its grid. Spec v9 lets its focused window stay where it is and take the spare cells there. Spec v10 adds Swap Window (`window.swap`), a `scope` for Focus Window, and the alert sound when either finds no window. Spec v11 adds built-in actions, which a binding names without defining them, and renames Focus Window's `direction` to `target`, which also takes a number. Spec v12 makes Focus Window and Swap Window skip windows you can't see, find directions by edges, and order windows in rows, with three settings for the distances. Spec v13 adds the `recent` target, the window used before, from a history of focused windows the app keeps. Spec v15 adds `windows.apps`, rules for each app that leave its windows out of Focus Window, Swap Window or Arrange Windows, in place of `windows.exclude` from spec v13 and v14, which no released app read. Spec v16 adds Quit on close, for the Mac only: `windows.quitOnClose`, its wait, and a `quit` rule in `windows.apps`. Spec v17 adds Switch Space (`space.switch`), which goes to the Space or virtual desktop to the left or right, as quickly as the platform allows. Spec v18 adds held menus (`hold`), which work while the leader's modifiers are held and choose when you let go, as the platforms' app switchers do, and lists (`list`), menus the app fills when they open, starting with Recent Windows. Spec v19 lets a list swap with the chosen window instead of focusing it (`choose`). Spec v20 adds Send to Space (`space.send`), which puts the focused window on another Space or virtual desktop, and can go with it (`follow`). Spec v21 makes dialogs candidates for Focus Window and Recent Windows, and never for Swap Window or Arrange Windows. Spec v22 lets Switch Space go to a Space or desktop by number. Spec v23 makes going with a sent window its own action, Follow to Space (`space.follow`), in place of Send to Space's `follow`. Spec v24 adds Tidy Windows (`window.tidy`), which snaps the windows into the layout their places suggest, and Undo Layout (`window.undo`); steps, which cut each display into equal parts; settings for each display (`windows.displays`); the smallest cell (`windows.minCell`) in place of `maxColumns` and `maxRows`; and a smallest size for each app. Spec v25 adds Pin Window (`window.pin`), which keeps a window on its Space or in its place; borders around the focused window and pinned ones (`windows.border`); and a faint dimming behind the focused window (`windows.dim`). What's still open
+Place Window leaves around windows. Spec v4 settles the Windows app: how it names apps, which chords Windows reserves, and what `icon` names. Spec v5 lets Focus Window start with no focused window. Spec v6 adds its `first` and `last`, and orders windows left to right. Spec v7 renames Maximize to Fill (`window.fill`), which now leaves the gap; `window.maximize` still loads. Spec v8 adds Arrange Windows (`window.arrange`) and the two settings that limit its grid. Spec v9 lets its focused window stay where it is and take the spare cells there. Spec v10 adds Swap Window (`window.swap`), a `scope` for Focus Window, and the alert sound when either finds no window. Spec v11 adds built-in actions, which a binding names without defining them, and renames Focus Window's `direction` to `target`, which also takes a number. Spec v12 makes Focus Window and Swap Window skip windows you can't see, find directions by edges, and order windows in rows, with three settings for the distances. Spec v13 adds the `recent` target, the window used before, from a history of focused windows the app keeps. Spec v15 adds `windows.apps`, rules for each app that leave its windows out of Focus Window, Swap Window or Arrange Windows, in place of `windows.exclude` from spec v13 and v14, which no released app read. Spec v16 adds Quit on close, for the Mac only: `windows.quitOnClose`, its wait, and a `quit` rule in `windows.apps`. Spec v17 adds Switch Space (`space.switch`), which goes to the Space or virtual desktop to the left or right, as quickly as the platform allows. Spec v18 adds held menus (`hold`), which work while the leader's modifiers are held and choose when you let go, as the platforms' app switchers do, and lists (`list`), menus the app fills when they open, starting with Recent Windows. Spec v19 lets a list swap with the chosen window instead of focusing it (`choose`). Spec v20 adds Send to Space (`space.send`), which puts the focused window on another Space or virtual desktop, and can go with it (`follow`). Spec v21 makes dialogs candidates for Focus Window and Recent Windows, and never for Swap Window or Arrange Windows. Spec v22 lets Switch Space go to a Space or desktop by number. Spec v23 makes going with a sent window its own action, Follow to Space (`space.follow`), in place of Send to Space's `follow`. Spec v24 adds Tidy Windows (`window.tidy`), which snaps the windows into the layout their places suggest, and Undo Layout (`window.undo`); steps, which cut each display into equal parts; settings for each display (`windows.displays`); the smallest cell (`windows.minCell`) in place of `maxColumns` and `maxRows`; and a smallest size for each app. Spec v25 adds Pin Window (`window.pin`), which keeps a window on its Space or in its place; borders around the focused window and pinned ones (`windows.border`); and a faint dimming behind the focused window (`windows.dim`). Spec v26 lets a border sit just above its window instead of below it (`place`), so the window's shadow doesn't darken it. What's still open
 is in [Planned](#planned) until it's settled and moved
 up into the spec.
 
@@ -189,6 +189,7 @@ with these fields, all optional:
 | `radius` | number ≥ 0 | `16` | The corner radius the ring assumes windows have. |
 | `focused` | color | the platform's accent color | The focused window's ring. |
 | `pinned` | color | `"#FF9500"` | A pinned window's ring, also when it has focus. |
+| `place` | string | `"below"` | Spec v26. Where each ring sits: `below` or `above` its window. See below. |
 
 ```json
 "windows": {
@@ -202,15 +203,25 @@ with these fields, all optional:
   solid, such as `"#FF950080"`. Upper or lower case. A `focused` color
   that's left out follows the platform's accent color, and changes when
   it does.
-- **Each ring is kept directly below its window,** and a little bigger,
-  so only a ring sticks out. Anything in front of the window covers its
-  ring too, so a pinned window's ring shows only where the window does.
-  A radius that doesn't quite match the window's makes the ring's
-  corners look thicker, never a gap. The window's own shadow and edge
-  line draw over the ring. Both platforms can do this with public
-  calls: `order(_:relativeTo:)` on the Mac, `SetWindowPos` on Windows.
-- **The ring stops at the window's edge.** It doesn't reach under the
-  window, since a window's edge pixels can be translucent.
+- **Each ring is kept right next to its window** in the stack of
+  windows, and a little bigger, so only a ring sticks out. Anything in
+  front of the window covers its ring too, so a pinned window's ring
+  shows only where the window does. Both platforms can do this with
+  public calls: `order(_:relativeTo:)` on the Mac, `SetWindowPos` on
+  Windows. `place` picks the side:
+  - `below`, the default: the ring is directly below its window. A
+    radius that doesn't quite match the window's makes the ring's
+    corners look thicker, never a gap. The window's own shadow and edge
+    line draw over the ring, so the shadow makes its bottom edge a
+    little darker.
+  - `above` (spec v26): the ring is directly above its window, so it
+    draws over the window's shadow and is one even color all round. A
+    radius smaller than the window's leaves a thin gap at each corner,
+    and a larger one covers a sliver of the window's corners, so a
+    radius a little larger than the window's looks best.
+- **The ring stops at the window's edge,** either way. It doesn't reach
+  under the window, since a window's edge pixels can be translucent,
+  or over it, which would cover what the window shows there.
 - **A ring hides while its window moves or resizes,** and shows again
   once the window stops.
 - **Clicks pass through** a ring, and it never takes focus or shows in
@@ -233,8 +244,9 @@ One amount serves light and dark mode.
 
 A `width` or `radius` below `0` is `negative-window-distance`. A color
 that isn't `#` and six or eight hex digits is `bad-color`, such as
-`"orange"` or `"#F90"`. A `dim` below 0 or above 1 is `bad-dim`. A
-field in `windows.border` that isn't one of these is `unknown-field`.
+`"orange"` or `"#F90"`. A `place` that isn't `below` or `above` is
+`bad-border-value` (spec v26). A `dim` below 0 or above 1 is `bad-dim`.
+A field in `windows.border` that isn't one of these is `unknown-field`.
 
 ## Keys
 
@@ -1457,6 +1469,7 @@ stop a config from loading.
 | `negative-window-distance` | `windows.minVisible`, `windows.rowTolerance` or `windows.tieTolerance` is negative (spec v12), or an app's `minWidth` or `minHeight` in `windows.apps` is (spec v24), or `windows.border`'s `width` or `radius` is (spec v25). |
 | `bad-color` | Spec v25. A color in `windows.border` isn't `#` and six or eight hex digits, such as `"orange"` or `"#F90"`. |
 | `bad-dim` | Spec v25. `windows.dim` is below 0 or above 1. |
+| `bad-border-value` | Spec v26. `windows.border`'s `place` isn't `below` or `above`, such as `"under"`. |
 | `bad-ui-value` | `theme` or `position` isn't one of its values. |
 | `reserved-chord` | A leader or direct binding uses a chord this platform reserves. |
 | `undefined-action` | A binding names an action that isn't in `actions` and isn't a [built-in action](#built-in-actions). |
@@ -1561,7 +1574,7 @@ when it's decided.
 
 ### Modifiers on step keys
 
-A proposal for spec v26. Today only the first chord has modifiers, and a
+A proposal for spec v27. Today only the first chord has modifiers, and a
 step key with modifiers is `step-modifiers`. This would let a step key
 be a chord too: `CAG+Space T` focuses Terminal and `CAG+Space Shift+T`
 opens a new one, with no extra level for the second.
@@ -1646,6 +1659,26 @@ an app on spec v23 or older.
 1. Does the Mac app's event tap see every modified step key? Option with
    a letter types a character on the Mac, but the tap consumes the key
    before any app sees it, so it should. Needs a test on the Mac.
+
+### Decided in spec v26
+
+Using borders from spec v25 every day, the window's shadow made the
+bottom edge of each ring a little darker than the rest, since the
+shadow falls downward and draws over a ring below the window.
+
+1. ~~Lighten the bottom of the ring to make up for it?~~ No: the shadow
+   differs between focused and other windows, between apps, and between
+   light and dark mode, so it would never match.
+2. ~~Reach over the window, as some border apps do?~~ No: the ring
+   would cover the window's edge, such as scroll bars, and its corners
+   would have to match each window's radius exactly, which neither
+   platform reports.
+3. ~~A ring above the window, still outside its frame?~~ Yes, as a
+   choice: `place`, `below` or `above`. Above draws over the shadow, so
+   the ring is one even color, but the window no longer hides a radius
+   that doesn't match: a smaller one leaves thin gaps at the corners, a
+   larger one covers a sliver of them. Below stays the default, since
+   it's the one tried most.
 
 ### Decided in spec v25
 
